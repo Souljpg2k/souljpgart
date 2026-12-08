@@ -100,6 +100,7 @@
             padding: 0.2rem;
         }
         .top a {
+            border-radius: 5px;
             padding: 0.2rem;
             padding-bottom: 0.5rem;
             padding-top: 0.5rem;
@@ -107,10 +108,15 @@
         }
         .top a:hover,
         .top a:focus-visible {
-            color: var(--primary);
+            background-color: var(--primary);
+            border-radius: 18px;
         }
-        .bottom a:hover {
+        .bottom a {
+            border-radius: 10%;
             transition: var(--tst);
+        }
+        .bottom a:hover,
+        .bottom a:focus-visible {
             background-color: var(--primary);
             border-radius: 50%;
         }
@@ -257,23 +263,6 @@
             line-height: 0.5rem;
         }
 
-        .logo {
-            position: fixed;
-            top: 30px;
-            left: 80px;
-            padding: 0;
-            color: var(--fg);
-            background-color: var(--bg);
-            user-select: none;
-            animation: opa 1.3s cubic-bezier(0.55, 0.085, 0.68, 0.53) forwards;
-            z-index: 50;
-        }
-        .logo h1 {
-            margin: 0;
-            font-size: 40px;
-            letter-spacing: -10px;
-        }
-
         @media (max-width: 600px) {
             html,
             body {
@@ -287,10 +276,6 @@
 
             #about {
                 padding-left: 3.2rem;
-            }
-
-            .logo {
-                display: none;
             }
         }
         @media (min-width: 600px) {
@@ -437,10 +422,6 @@
                     </div>
                 </div>
             </section>
-
-            <div class="logo">
-                <h1>SOUL</h1>
-            </div>
         </main>
 
         <script>
