@@ -1,0 +1,129 @@
+---
+import { artstation, ig, xtwitter, pixiv } from "../assets/index.astro";
+
+const y = new Date().getFullYear();
+const imgs = [
+    {
+        src: "https://www.artstation.com/souljpg",
+        icon: artstation,
+        alt: "artstation",
+    },
+    {
+        src: "https://www.pixiv.net/en/users/73130815",
+        icon: pixiv,
+        alt: "pixiv",
+    },
+    {
+        src: "https://x.com/souljpgart",
+        icon: xtwitter,
+        alt: "x-twitter",
+    },
+    {
+        src: "https://www.instagram.com/souljpgart/",
+        icon: ig,
+        alt: "instagram",
+    },
+];
+---
+
+<div id="bar">
+    <div class="frame"></div>
+    <div class="box">
+        <div class="top">
+            <h1>S</h1>
+            <a href="#home">HOME</a>
+            <a href="#about">ABOUT</a>
+        </div>
+        <div class="center">
+            <span>{y}</span>
+        </div>
+        <div class="bottom">
+            <div class="links">
+                {imgs.map(({ src, icon, alt }) => (
+                    <a href={src} target="_blank" rel="noopener noreferrer">
+                        <img src={icon.src} alt={alt} />
+                    </a>
+                ))}
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    #bar {
+        position: fixed;
+        display: flex;
+        justify-content: center;
+        text-align: center;
+        width: 50px;
+        height: 100%;
+        color: white;
+        user-select: none;
+        writing-mode: vertical-lr;
+        z-index: 50;
+    }
+    .frame {
+        position: fixed;
+        top: 10px;
+        left: 50px;
+        right: 10px;
+        bottom: 10px;
+        border-radius: 18px;
+        box-shadow: 0 0 0 100dvh black;
+        pointer-events: none;
+        z-index: 30;
+    }
+    .box {
+        position: relative;
+        display: flex;
+        justify-content: space-between;
+        height: 100%;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+        z-index: 50;
+    }
+    .top,
+    .center,
+    .bottom {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+    .top a,
+    .bottom a {
+        color: white;
+        text-decoration: none;
+    }
+    .top h1 {
+        margin-bottom: 1rem;
+        writing-mode: initial;
+    }
+    .top a {
+        padding: 0.2rem;
+        padding-bottom: 0.5rem;
+        padding-top: 0.5rem;
+        transition: 0.3s ease-in-out;
+    }
+    .top a:hover {
+        background-color: #101010;
+        border-radius: 18px;
+    }
+    .bottom a {
+        border-radius: 10%;
+        transition: 0.3s ease-in-out;
+    }
+    .links {
+        padding: 0.3rem;
+        border-radius: 18px;
+        background-color: #101010;
+    }
+    .links a {
+        padding: 0.2rem;
+        padding-left: 0.3rem;
+        padding-right: 0.3rem;
+    }
+    .links a:hover {
+        background-color: #212121;
+        border-radius: 50%;
+    }
+</style>

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width" />
+        <link rel="icon" type="image/svg+xml" href="/souljpgart/favicon.svg" />
+        <title>Souljpgart</title>
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>
+
+<style is:global>
+    html {
+        scroll-behavior: smooth;
+        scrollbar-width: none;
+    }
+    html,
+    body {
+        margin: 0;
+        width: 100%;
+        height: 100%;
+    }
+    .gt {
+        color: #000000;
+        background-image: linear-gradient(
+            to right,
+            #212121 0%,
+            #1f257f 50%,
+            #9312ce 100%
+        );
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        width: fit-content;
+    }
+</style>

@@ -1,0 +1,90 @@
+---
+const links = [
+    {
+        src: "https://www.artstation.com/souljpg",
+        n: "Artstation",
+    },
+    {
+        src: "https://www.pixiv.net/en/users/73130815",
+        n: "Pixiv",
+    },
+    {
+        src: "https://x.com/souljpgart",
+        n: "X-Twitter",
+    },
+    {
+        src: "https://www.instagram.com/souljpgart/",
+        n: "Instagram",
+    },
+    {
+        src: "https://ko-fi.com/soul111",
+        n: "Ko-fi",
+    },
+];
+---
+
+<section id="about">
+    <main>
+        <div class="title">
+            <h1 class="gt">SOULJPG</h1>
+        </div>
+        <div class="bio">
+            <div>
+                <h2>
+                    Hi, i'm <span class="gt">Soul</span>
+                </h2>
+                <p>I Draw Illustrations.</p>
+            </div>
+            <div>
+                <h3 class="gt">Tools</h3>
+                <p>Wacom One CTL-472</p>
+                <p>Blender</p>
+                <p>Clip Studio Paint v2</p>
+            </div>
+            <div class="links">
+                <h3 class="gt">Links</h3>
+                {links.map(({ src, n }) => (
+                    <a href={src} target="_blank" rel="noopener noreferrer">
+                        {n}
+                    </a>
+                ))}
+            </div>
+        </div>
+    </main>
+</section>
+
+<style>
+    #about {
+        display: flex;
+        align-items: center;
+        padding-left: 8rem;
+        height: 100%;
+        color: #212121;
+    }
+    .title {
+        font-size: 25px;
+    }
+    .bio h2 {
+        margin-bottom: 0;
+    }
+    .links a {
+        margin-right: 1rem;
+        text-decoration: none;
+        color: #212121;
+        transition: 0.3s ease-in-out;
+    }
+    .links a:hover {
+        color: #8d14ca;
+    }
+    @media (max-width: 600) {
+        #about {
+            padding-left: 20%;
+        }
+        .links {
+            display: grid;
+        }
+        .links a {
+            margin-bottom: 0.5rem;
+        }
+    }
+</style>

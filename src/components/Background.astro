@@ -1,0 +1,25 @@
+---
+import bg from "../assets/default.webp";
+---
+
+<div id="bg">
+    <img src={bg.src} alt="bg-btw" />
+</div>
+<style>
+    #bg {
+        background-color: white;
+        position: fixed;
+        height: 100%;
+        overflow: hidden;
+        pointer-events: none;
+        user-select: none;
+        z-index: -1;
+    }
+    #bg img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        filter: blur(22px) hue-rotate(20deg);
+        opacity: 0.2;
+    }
+</style>
