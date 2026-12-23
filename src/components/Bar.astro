@@ -56,8 +56,8 @@ const imgs = [
         justify-content: center;
         text-align: center;
         width: 50px;
-        height: 100%;
-        color: white;
+        height: 100dvh;
+        color: var(--bar-text-color);
         user-select: none;
         writing-mode: vertical-lr;
         z-index: 50;
@@ -69,15 +69,25 @@ const imgs = [
         right: 10px;
         bottom: 10px;
         border-radius: 18px;
-        box-shadow: 0 0 0 100dvh black;
+        box-shadow: 0 0 0 100dvh var(--bar-bg-color);
         pointer-events: none;
         z-index: 30;
     }
+    /*.frame::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        border-radius: 18px;
+        box-shadow: inset 0 0 8px 2px black;
+    } */
     .box {
         position: relative;
         display: flex;
         justify-content: space-between;
-        height: 100%;
+        height: 100dvh;
         padding-top: 1rem;
         padding-bottom: 1rem;
         z-index: 50;
@@ -91,7 +101,7 @@ const imgs = [
     }
     .top a,
     .bottom a {
-        color: white;
+        color: var(--bar-text-color);
         text-decoration: none;
     }
     .top h1 {
@@ -105,7 +115,7 @@ const imgs = [
         transition: 0.3s ease-in-out;
     }
     .top a:hover {
-        background-color: #101010;
+        background-color: var(--hover-color);
         border-radius: 18px;
     }
     .bottom a {
@@ -115,7 +125,7 @@ const imgs = [
     .links {
         padding: 0.3rem;
         border-radius: 18px;
-        background-color: #101010;
+        background-color: #1a1a1a;
     }
     .links a {
         padding: 0.2rem;
@@ -123,7 +133,7 @@ const imgs = [
         padding-right: 0.3rem;
     }
     .links a:hover {
-        background-color: #212121;
+        background-color: var(--hover-color);
         border-radius: 50%;
     }
 </style>

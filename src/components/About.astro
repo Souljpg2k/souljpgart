@@ -1,4 +1,5 @@
 ---
+const tools = ["Wacom one ctl-472", "Blender", "Clip Studio Paint v2"];
 const links = [
     {
         src: "https://www.artstation.com/souljpg",
@@ -35,19 +36,29 @@ const links = [
                 </h2>
                 <p>I Draw Illustrations.</p>
             </div>
-            <div>
+            <div class="tools">
                 <h3 class="gt">Tools</h3>
-                <p>Wacom One CTL-472</p>
-                <p>Blender</p>
-                <p>Clip Studio Paint v2</p>
+                <ul>
+                    {tools.map((tool) => (
+                        <li>{tool}</li>
+                    ))}
+                </ul>
             </div>
             <div class="links">
                 <h3 class="gt">Links</h3>
-                {links.map(({ src, n }) => (
-                    <a href={src} target="_blank" rel="noopener noreferrer">
-                        {n}
-                    </a>
-                ))}
+                <ul>
+                    {links.map(({ src, n }) => (
+                        <li>
+                            <a
+                                href={src}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
+                                {n}
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
         </div>
     </main>
@@ -58,8 +69,7 @@ const links = [
         display: flex;
         align-items: center;
         padding-left: 8rem;
-        height: 100%;
-        color: #212121;
+        color: var(--text-color);
     }
     .title {
         font-size: 25px;
@@ -67,24 +77,27 @@ const links = [
     .bio h2 {
         margin-bottom: 0;
     }
+    .tools,
+    .links {
+        margin-top: 1.5rem;
+    }
+    .tools ul,
+    .links ul {
+        list-style: circle;
+        padding-left: 1.5rem;
+    }
     .links a {
         margin-right: 1rem;
         text-decoration: none;
-        color: #212121;
+        color: var(--text-color);
         transition: 0.3s ease-in-out;
     }
     .links a:hover {
         color: #8d14ca;
     }
-    @media (max-width: 600) {
+    @media (max-width: 600px) {
         #about {
             padding-left: 20%;
-        }
-        .links {
-            display: grid;
-        }
-        .links a {
-            margin-bottom: 0.5rem;
         }
     }
 </style>
