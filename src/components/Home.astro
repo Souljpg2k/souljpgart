@@ -13,6 +13,9 @@ import bg from "../assets/default.webp";
 </section>
 
 <style>
+    :root {
+        --cb: cubic-bezier(0.8, 0, 0.2, 1);
+    }
     #home {
         position: relative;
         width: 100%;
@@ -28,23 +31,21 @@ import bg from "../assets/default.webp";
         object-fit: cover;
         scale: 1.1;
         transition: translate 1s cubic-bezier(0.075, 0.82, 0.165, 1);
-        animation: zoom-out 1.5s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+        animation: zoom-out 1.5s var(--cb) forwards;
     }
     .h {
         position: absolute;
         bottom: 5rem;
         left: 7rem;
-        opacity: 0;
-        animation: zoom-in 1.2s cubic-bezier(0.8, 0, 0.2, 1) forwards;
-        animation-delay: 0.2s;
     }
     .h h1 {
-        font-size: 55px;
+        font-size: 60px;
+        animation: zoom-in 1.2s 0.2s var(--cb) both;
     }
     .h p {
-        margin-left: 0.5rem;
         font-weight: 600;
         color: var(--bg-color);
+        animation: slide-right 1.2s 0.3s var(--cb) both;
     }
     @keyframes zoom-out {
         from {
@@ -64,6 +65,16 @@ import bg from "../assets/default.webp";
         to {
             opacity: 1;
             transform: scale(1);
+        }
+    }
+    @keyframes slide-right {
+        from {
+            opacity: 0;
+            translate: -3rem;
+        }
+        to {
+            opacity: 1;
+            translate: 0;
         }
     }
     @media (max-width: 600px) {
