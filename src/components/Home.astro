@@ -3,11 +3,13 @@ import bg from "../assets/default.webp";
 ---
 
 <section id="home">
-    <img class="m" src={bg.src} alt="Background" data-speed="3" />
-    <div class="h">
-        <h1 class="gt">SOULJPG</h1>
-        <p>ILLUSTRATOR</p>
-    </div>
+    <main>
+        <img class="m" src={bg.src} alt="Background" data-speed="3" />
+        <div class="h">
+            <h1 class="gt">SOULJPG</h1>
+            <p>ILLUSTRATOR</p>
+        </div>
+    </main>
 </section>
 
 <style>
@@ -15,13 +17,13 @@ import bg from "../assets/default.webp";
         position: relative;
         width: 100%;
         height: 100dvh;
-        overflow: hidden;
         background-color: black;
+        overflow: hidden;
         user-select: none;
     }
-    #home img {
+    main img {
         width: 100%;
-        height: 100%;
+        height: 100dvh;
         pointer-events: none;
         object-fit: cover;
         scale: 1.1;
@@ -42,6 +44,7 @@ import bg from "../assets/default.webp";
     .h p {
         margin-left: 0.5rem;
         font-weight: 600;
+        color: var(--bg-color);
     }
     @keyframes zoom-out {
         from {
