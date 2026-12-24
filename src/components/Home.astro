@@ -4,6 +4,10 @@ import bg from "../assets/default.webp";
 
 <section id="home">
     <img class="m" src={bg.src} alt="Background" data-speed="3" />
+    <div class="h">
+        <h1 class="gt">SOULJPG</h1>
+        <p>ILLUSTRATOR</p>
+    </div>
 </section>
 
 <style>
@@ -13,18 +17,33 @@ import bg from "../assets/default.webp";
         height: 100dvh;
         overflow: hidden;
         background-color: black;
+        user-select: none;
     }
     #home img {
         width: 100%;
         height: 100%;
-        user-select: none;
         pointer-events: none;
         object-fit: cover;
         scale: 1.1;
-        transition: translate 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-        animation: z 1.5s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+        transition: translate 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+        animation: zoom-out 1.5s cubic-bezier(0.8, 0, 0.2, 1) forwards;
     }
-    @keyframes z {
+    .h {
+        position: absolute;
+        bottom: 5rem;
+        left: 7rem;
+        opacity: 0;
+        animation: zoom-in 1.2s cubic-bezier(0.8, 0, 0.2, 1) forwards;
+        animation-delay: 0.2s;
+    }
+    .h h1 {
+        font-size: 55px;
+    }
+    .h p {
+        margin-left: 0.5rem;
+        font-weight: 600;
+    }
+    @keyframes zoom-out {
         from {
             opacity: 0;
             transform: scale(1.4);
@@ -34,22 +53,31 @@ import bg from "../assets/default.webp";
             transform: scale(1);
         }
     }
+    @keyframes zoom-in {
+        from {
+            opacity: 0;
+            transform: scale(0.8);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1);
+        }
+    }
+    @media (max-width: 600px) {
+        .h {
+            display: none;
+        }
+    }
 </style>
 
 <script>
-    const home = document.querySelector<HTMLElement>("#home")!;
-    const layers = home.querySelectorAll<HTMLElement>(".m");
-
-    home.addEventListener("mousemove", ({ clientX, clientY }) => {
-        const { left, top, width, height } = home.getBoundingClientRect();
+    const layers = document.querySelectorAll<HTMLElement>(".m");
+    document.addEventListener("mousemove", ({ clientX, clientY }) => {
         layers.forEach((layer) => {
             const speed = Number(layer.dataset.speed);
-            const x = ((left + width / 2 - clientX) * speed) / 90;
-            const y = ((top + height / 2 - clientY) * speed) / 90;
+            const x = ((window.innerWidth / 2 - clientX) * speed) / 90;
+            const y = ((window.innerHeight / 2 - clientY) * speed) / 90;
             layer.style.translate = `${x}px ${y}px`;
         });
-    });
-    home.addEventListener("mouseleave", () => {
-        layers.forEach((layer) => (layer.style.translate = ""));
     });
 </script>
