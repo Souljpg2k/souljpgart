@@ -1,21 +1,27 @@
 ---
 import bg from "../assets/default.webp";
+
+const name = "souljpgart";
 ---
 
 <section id="home">
     <main>
         <img class="m" src={bg.src} alt="Background" data-speed="3" />
-        <div class="h">
+        <div class="ht">
             <h1 class="gt">SOULJPG</h1>
             <p>ILLUSTRATOR</p>
         </div>
     </main>
+    <footer>
+        <p>&copy; {name}</p>
+    </footer>
 </section>
 
 <style>
     :root {
         --cb: cubic-bezier(0.8, 0, 0.2, 1);
     }
+    
     #home {
         position: relative;
         width: 100%;
@@ -23,6 +29,11 @@ import bg from "../assets/default.webp";
         overflow: hidden;
         user-select: none;
     }
+    #home:has(.ht:hover) footer {
+        opacity: 1;
+        transform: translateY(1);
+    }
+    
     main img {
         width: 100%;
         height: 100dvh;
@@ -32,20 +43,32 @@ import bg from "../assets/default.webp";
         transition: translate 1s cubic-bezier(0.075, 0.82, 0.165, 1);
         animation: zoom-out 1.5s var(--cb) forwards;
     }
-    .h {
+    
+    .ht {
         position: absolute;
         bottom: 5rem;
         left: 7rem;
     }
-    .h h1 {
+    .ht h1 {
         font-size: 60px;
         animation: zoom-in 1.2s 0.2s var(--cb) both;
     }
-    .h p {
+    .ht p {
+        margin-left: 0.5rem;
         font-weight: 600;
         color: var(--bg-color);
         animation: slide-right 1.2s 0.3s var(--cb) both;
     }
+   
+    footer {
+        position: absolute;
+        bottom: 2rem;
+        left: 50%;
+        opacity: 0;
+        transform: translateY(20);
+        transition: all 0.3s ease-in-out;
+    }
+
     @keyframes zoom-out {
         from {
             opacity: 0;
@@ -76,8 +99,9 @@ import bg from "../assets/default.webp";
             translate: 0;
         }
     }
+
     @media (max-width: 600px) {
-        .h {
+        .ht {
             display: none;
         }
     }
