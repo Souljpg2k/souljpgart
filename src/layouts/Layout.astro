@@ -1,10 +1,13 @@
+---
+import { site } from "../config"
+---
 <!doctype html>
 <html lang="en">
     <head>
         <meta charset="utf-8" />
         <meta name="viewport" content="width=device-width" />
         <link rel="icon" type="image/svg+xml" href="/souljpgart/favicon.svg" />
-        <title>Souljpgart</title>
+        <title>{site.title}</title>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
         <link
@@ -34,9 +37,10 @@
         width: 100%;
         height: 100%;
         font-family: "Be Vietnam Pro", sans-serif;
+        color: var(--fg-color);
         background-color: black;
     }
-    .gt {
+    .gradient-text {
         background-image: linear-gradient(to right, #1e1e1c 0%, #1f257f 50%, #9312ce 100%);
         -webkit-background-clip: text;
         background-clip: text;

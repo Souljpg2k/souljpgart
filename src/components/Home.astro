@@ -1,35 +1,36 @@
 ---
-import bg from "../assets/default.webp";
-
-const name = "souljpgart";
+import { year, site } from "../config";
+import SupportButton from "./SupportButton.astro";
+import { background } from "../assets/index.ts";
 ---
 
-<section id="home">
+<div id="container">
     <main>
-        <img class="m" src={bg.src} alt="Background" data-speed="3" />
-        <div class="ht">
-            <h1 class="gt">SOULJPG</h1>
-            <p>ILLUSTRATOR</p>
-        </div>
+        <img class="parallax" src={background.src} alt="Background" data-speed="3" />
+        <section id="hero">
+            <h1 class="gradient-text">{site.heroTitle}</h1>
+            <p>{site.role}</p>
+        </section>
+        <SupportButton />
     </main>
     <footer>
-        <p>&copy; {name}</p>
+        <p>&copy;{year} {site.footer}</p>
     </footer>
-</section>
+</div>
 
 <style>
     :root {
         --cb: cubic-bezier(0.8, 0, 0.2, 1);
     }
     
-    #home {
+    #container {
         position: relative;
         width: 100%;
         height: 100dvh;
         overflow: hidden;
         user-select: none;
     }
-    #home:has(.ht:hover) footer {
+    #container:has(#hero:hover) footer {
         opacity: 1;
         transform: translateY(1);
     }
@@ -44,23 +45,24 @@ const name = "souljpgart";
         animation: zoom-out 1.5s var(--cb) forwards;
     }
     
-    .ht {
+    #hero {
         position: absolute;
         bottom: 5rem;
         left: 7rem;
     }
-    .ht h1 {
+    #hero h1 {
         font-size: 60px;
         animation: zoom-in 1.2s 0.2s var(--cb) both;
     }
-    .ht p {
+    #hero p {
         margin-left: 0.5rem;
         font-weight: 600;
         color: var(--bg-color);
         animation: slide-right 1.2s 0.3s var(--cb) both;
     }
-   
+
     footer {
+        color: var(--bg-color);
         position: absolute;
         bottom: 2rem;
         left: 50%;
@@ -101,14 +103,14 @@ const name = "souljpgart";
     }
 
     @media (max-width: 600px) {
-        .ht {
+        #hero {
             display: none;
         }
     }
 </style>
 
 <script>
-    const layers = document.querySelectorAll<HTMLElement>(".m");
+    const layers = document.querySelectorAll<HTMLElement>(".parallax");
     document.addEventListener("mousemove", ({ clientX, clientY }) => {
         layers.forEach((layer) => {
             const speed = Number(layer.dataset.speed);

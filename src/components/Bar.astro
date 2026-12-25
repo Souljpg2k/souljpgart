@@ -1,59 +1,28 @@
 ---
-import { artstation, ig, xtwitter, pixiv } from "../assets/index.astro";
-
-const y = new Date().getFullYear();
-const imgs = [
-    {
-        src: "https://www.artstation.com/souljpg",
-        icon: artstation,
-        alt: "artstation",
-    },
-    {
-        src: "https://www.pixiv.net/en/users/73130815",
-        icon: pixiv,
-        alt: "pixiv",
-    },
-    {
-        src: "https://x.com/souljpgart",
-        icon: xtwitter,
-        alt: "x-twitter",
-    },
-    {
-        src: "https://www.instagram.com/souljpgart/",
-        icon: ig,
-        alt: "instagram",
-    },
-];
+import { year, links } from "../config";
 ---
 
 <div id="bar">
-    <div class="frame"></div>
-    <div class="box">
+    <main>
         <div class="top">
             <h1>S</h1>
-            <a href="#home">HOME</a>
-            <a
-                href="https://ko-fi.com/soul111"
-                target="_blank"
-                rel="noopener noreferrer"
-            >
-                KO-FI
-            </a>
+            <a href="">HOME</a>
         </div>
         <div class="center">
-            <span>{y}</span>
+            <span>{year}</span>
         </div>
         <div class="bottom">
             <div class="links">
-                {imgs.map(({ src, icon, alt }) => (
+                {links.map(({ src, icon, alt }) => (
                     <a href={src} target="_blank" rel="noopener noreferrer">
                         <img src={icon.src} alt={alt} />
                     </a>
                 ))}
             </div>
         </div>
-    </div>
+    </main>
 </div>
+<div class="frame"></div>
 
 <style>
     #bar {
@@ -77,7 +46,7 @@ const imgs = [
         border-radius: 18px;
         box-shadow: 0 0 0 100dvh var(--bg-color);
         pointer-events: none;
-        z-index: 30;
+        z-index: 20;
     }
     .frame::before {
         content: "";
@@ -89,7 +58,7 @@ const imgs = [
         border-radius: 18px;
         box-shadow: inset 0 0 10px black;
     }
-    .box {
+    main {
         position: relative;
         display: flex;
         justify-content: space-between;
@@ -123,7 +92,7 @@ const imgs = [
     .top a:hover {
         background-color: var(--hover-color);
         border-radius: 18px;
-        box-shadow: 0 0 5px rgba(0, 0, 0, 0.2);
+        box-shadow: 0 0 5px rgb(0 0 0 / 0.2);
     }
     .bottom a {
         border-radius: 10%;
