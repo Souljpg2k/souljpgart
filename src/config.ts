@@ -5,13 +5,13 @@ export const site = {
     heroTitle: "SOULJPG",
     role: "ILLUSTRATOR",
     footer: "souljpgart",
-}
+};
 
 export const support = {
     url: "https://ko-fi.com/soul111",
     icon: kofi,
     name: "KO-FI",
-}
+};
 
 export const links = [
     {
@@ -36,4 +36,4 @@ export const links = [
     },
 ];
 
-export const year = new Date().getFullYear()
+export const year = new Date().getFullYear();

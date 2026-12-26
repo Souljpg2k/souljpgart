@@ -7,10 +7,16 @@ import { background } from "../assets/index.ts";
 <div id="container">
     <main>
         <img class="parallax" src={background.src} alt="Background" data-speed="3" />
-        <section id="hero">
-            <h1 class="gradient-text">{site.heroTitle}</h1>
-            <p>{site.role}</p>
-        </section>
+        <div class="box">
+            <section id="hero">
+                <h1 class="gradient-text">{site.heroTitle}</h1>
+                <p>{site.role}</p>
+            </section>
+            <section id="about">
+                <p>I draw illustrations.</p>
+                <p>Drawn with Clip Studio Paint Ver. 2</p>
+            </section>
+        </div>
         <SupportButton />
     </main>
     <footer>
@@ -45,21 +51,34 @@ import { background } from "../assets/index.ts";
         animation: zoom-out 1.5s var(--cb) forwards;
     }
     
-    #hero {
+    .box {
+        display: grid;
+        gap: 0.5rem;
         position: absolute;
         bottom: 5rem;
         left: 7rem;
+        user-select: text;
     }
+
     #hero h1 {
         font-size: 60px;
         animation: zoom-in 1.2s 0.2s var(--cb) both;
     }
     #hero p {
-        margin-left: 0.5rem;
-        font-weight: 600;
         color: var(--bg-color);
         animation: slide-right 1.2s 0.3s var(--cb) both;
         text-shadow: 0 0 40px white;
+    }
+
+    #about {
+        color: var(--bg-color);
+    }
+    #about p:nth-child(1) {
+        animation: slide-left 1s 0.4s var(--cb) both;
+    }
+
+    #about p:nth-child(2) {
+        animation: slide-right 1s 0.5s var(--cb) both;
     }
 
     footer {
@@ -102,9 +121,27 @@ import { background } from "../assets/index.ts";
             translate: 0;
         }
     }
+    @keyframes slide-left {
+        from {
+            opacity: 0;
+            translate: 3rem;
+        }
+        to {
+            opacity: 1;
+            translate: 0;
+        }
+    }
 
     @media (max-width: 600px) {
-        #hero {
+        .box {
+            left: 4.8rem;
+        }
+        
+        #hero h1 {
+            font-size: 55px;
+        }
+
+        footer {
             display: none;
         }
     }
