@@ -1,9 +1,16 @@
 ---
 import { support } from "../config";
 ---
+
 <div id="support">
-    <a class="btn" href={support.url} target="_blank" rel="noopener noreferrer" aria-label={support.name}>
-        <img src={support.icon.src} alt="">
+    <a
+        class="btn"
+        href={support.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label={support.name}
+    >
+        <img src={support.icon.src} alt="" />
     </a>
     <span class="tooltip">support me</span>
 </div>
@@ -26,7 +33,10 @@ import { support } from "../config";
         background: rgb(21 21 21 / 0.5);
         backdrop-filter: blur(12px);
         box-shadow: 0 0 10px rgb(0 0 0 / 0.5);
-        transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, background-color 0.2s;
+        transition:
+            transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+            border-color 0.2s,
+            background-color 0.2s;
         animation: zoom-in 1s 0.8s var(--cb) backwards;
     }
     .btn::before {
@@ -78,13 +88,25 @@ import { support } from "../config";
     }
 
     @keyframes ripple {
-        from { opacity: 0.6; transform: scale(1); }
-        to { opacity: 0; transform: scale(1.7); }
+        from {
+            opacity: 0.6;
+            transform: scale(1);
+        }
+        to {
+            opacity: 0;
+            transform: scale(1.7);
+        }
     }
     @keyframes wiggle {
-        25% { transform: rotate(-12deg); }
-        50% { transform: rotate(10deg); }
-        75% { transform: rotate(-6deg); }
+        25% {
+            transform: rotate(-12deg);
+        }
+        50% {
+            transform: rotate(10deg);
+        }
+        75% {
+            transform: rotate(-6deg);
+        }
     }
 
     @media (max-width: 600px) {

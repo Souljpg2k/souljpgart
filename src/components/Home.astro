@@ -2,12 +2,19 @@
 import { year, site } from "../config";
 import SupportButton from "./SupportButton.astro";
 import { background } from "../assets/index.ts";
+import Cursor from "./Cursor.astro";
 ---
 
 <div id="container">
     <main>
+        <Cursor />
         <div class="bgradient"></div>
-        <img class="parallax" src={background.src} alt="Background" data-speed="3" />
+        <img
+            class="parallax"
+            src={background.src}
+            alt="Background"
+            data-speed="3"
+        />
         <div class="box">
             <section id="hero">
                 <h1 class="gradient-text">{site.heroTitle}</h1>
@@ -21,7 +28,9 @@ import { background } from "../assets/index.ts";
         <SupportButton />
     </main>
     <footer>
-        <p>&copy;{year} {site.footer}</p>
+        <p>
+            &copy;{year} {site.footer}
+        </p>
     </footer>
 </div>
 
@@ -29,7 +38,7 @@ import { background } from "../assets/index.ts";
     :root {
         --cb: cubic-bezier(0.8, 0, 0.2, 1);
     }
-    
+
     #container {
         position: relative;
         width: 100%;
@@ -61,7 +70,7 @@ import { background } from "../assets/index.ts";
         transition: translate 1s cubic-bezier(0.075, 0.82, 0.165, 1);
         animation: zoom-out 1.5s var(--cb) forwards;
     }
-    
+
     .box {
         display: grid;
         gap: 0.5rem;
@@ -157,7 +166,7 @@ import { background } from "../assets/index.ts";
         .box {
             left: 4.8rem;
         }
-        
+
         #hero h1 {
             font-size: 55px;
         }

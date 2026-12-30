@@ -1,6 +1,7 @@
 ---
 import { site } from "../config";
 ---
+
 <!doctype html>
 <html lang="en">
     <head>
@@ -31,6 +32,7 @@ import { site } from "../config";
         --fg-color: #f2f2f2;
         --surface-color: #282828;
         --hover-color: #3f3f3f;
+        --white: #f2f2f2;
     }
     html,
     body {
@@ -41,7 +43,12 @@ import { site } from "../config";
         background-color: black;
     }
     .gradient-text {
-        background-image: linear-gradient(to right, #1e1e1c 0%, #1f257f 50%, #9312ce 100%);
+        background-image: linear-gradient(
+            to right,
+            #1e1e1c 0%,
+            #1f257f 50%,
+            #9312ce 100%
+        );
         -webkit-background-clip: text;
         background-clip: text;
         -webkit-text-fill-color: transparent;
