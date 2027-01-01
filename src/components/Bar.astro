@@ -13,8 +13,13 @@ import { year, links } from '../config'
 		</div>
 		<div class="bottom">
 			<div class="links">
-				{links.map(({ src, icon: Icon }) => (
-					<a href={src} target="_blank" rel="noopener noreferrer">
+				{links.map(({ src, icon: Icon, label }) => (
+					<a
+						href={src}
+						aria-label={label}
+						target="_blank"
+						rel="noopener noreferrer"
+					>
 						<Icon width={24} height={24} />
 					</a>
 				))}

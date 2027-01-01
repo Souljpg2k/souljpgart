@@ -17,7 +17,7 @@ interface Support {
 interface SocialLink {
     src: string
     icon: SvgComponent
-    alt: string
+    label: string
 }
 
 export const site: Site = {
@@ -37,22 +37,22 @@ export const links: SocialLink[] = [
     {
         src: 'https://www.artstation.com/souljpg',
         icon: artstation,
-        alt: 'artstation'
+        label: 'artstation'
     },
     {
         src: 'https://www.pixiv.net/en/users/73130815',
         icon: pixiv,
-        alt: 'pixiv'
+        label: 'pixiv'
     },
     {
         src: 'https://x.com/souljpgart',
         icon: xtwitter,
-        alt: 'x-twitter'
+        label: 'x-twitter'
     },
     {
         src: 'https://www.instagram.com/souljpgart/',
         icon: instagram,
-        alt: 'instagram'
+        label: 'instagram'
     }
 ]
 
