@@ -3,7 +3,8 @@ import { year, links } from '../config'
 ---
 
 <div id="bar">
-	<main>
+	<div class="frame"></div>
+	<div class="container">
 		<div class="top">
 			<h1>S</h1>
 			<a href="">HOME</a>
@@ -25,9 +26,8 @@ import { year, links } from '../config'
 				))}
 			</div>
 		</div>
-	</main>
+	</div>
 </div>
-<div class="frame"></div>
 
 <style>
 	#bar {
@@ -40,6 +40,15 @@ import { year, links } from '../config'
 		color: var(--fg-color);
 		user-select: none;
 		writing-mode: vertical-lr;
+		z-index: 50;
+	}
+	.container {
+		position: relative;
+		display: flex;
+		justify-content: space-between;
+		height: 100dvh;
+		padding-top: 1rem;
+		padding-bottom: 1rem;
 		z-index: 50;
 	}
 	.frame {
@@ -62,15 +71,6 @@ import { year, links } from '../config'
 		bottom: 0;
 		border-radius: 18px;
 		box-shadow: inset 0 0 10px black;
-	}
-	main {
-		position: relative;
-		display: flex;
-		justify-content: space-between;
-		height: 100dvh;
-		padding-top: 1rem;
-		padding-bottom: 1rem;
-		z-index: 50;
 	}
 	.top,
 	.center,
