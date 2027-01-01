@@ -1,39 +1,59 @@
-import { artstation, instagram, xtwitter, pixiv, kofi } from "./assets/index.ts";
+import type { SvgComponent } from 'astro/types'
+import { artstation, instagram, xtwitter, pixiv, kofi } from './assets/index.ts'
 
-export const site = {
-    title: "souljpgart",
-    heroTitle: "SOULJPG",
-    role: "ILLUSTRATOR",
-    footer: "souljpgart",
-};
+interface Site {
+    title: string
+    heroTitle: string
+    role: string
+    footer: string
+}
 
-export const support = {
-    url: "https://ko-fi.com/soul111",
+interface Support {
+    url: string
+    icon: SvgComponent
+    name: string
+}
+
+interface SocialLink {
+    src: string
+    icon: SvgComponent
+    alt: string
+}
+
+export const site: Site = {
+    title: 'souljpgart',
+    heroTitle: 'SOULJPG',
+    role: 'ILLUSTRATOR',
+    footer: 'souljpgart'
+}
+
+export const support: Support = {
+    url: 'https://ko-fi.com/soul111',
     icon: kofi,
-    name: "KO-FI",
-};
+    name: 'KO-FI'
+}
 
-export const links = [
+export const links: SocialLink[] = [
     {
-        src: "https://www.artstation.com/souljpg",
+        src: 'https://www.artstation.com/souljpg',
         icon: artstation,
-        alt: "artstation",
+        alt: 'artstation'
     },
     {
-        src: "https://www.pixiv.net/en/users/73130815",
+        src: 'https://www.pixiv.net/en/users/73130815',
         icon: pixiv,
-        alt: "pixiv",
+        alt: 'pixiv'
     },
     {
-        src: "https://x.com/souljpgart",
+        src: 'https://x.com/souljpgart',
         icon: xtwitter,
-        alt: "x-twitter",
+        alt: 'x-twitter'
     },
     {
-        src: "https://www.instagram.com/souljpgart/",
+        src: 'https://www.instagram.com/souljpgart/',
         icon: instagram,
-        alt: "instagram",
-    },
-];
+        alt: 'instagram'
+    }
+]
 
-export const year = new Date().getFullYear();
+export const year = new Date().getFullYear()

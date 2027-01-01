@@ -1,188 +1,173 @@
 ---
-import { year, site } from "../config";
-import { background } from "../assets/index.ts";
-import Cursor from "./Cursor.astro";
+import { year, site } from '../config'
+import { background } from '../assets/index.ts'
+import Cursor from './Cursor.astro'
 ---
 
 <div id="container">
-    <main>
-        <Cursor />
-        <div class="bgradient"></div>
-        <img
-            class="parallax"
-            src={background.src}
-            alt="Background"
-            data-speed="3"
-        />
-        <div class="box">
-            <section id="hero">
-                <h1 class="gradient-text">{site.heroTitle}</h1>
-                <p>{site.role}</p>
-            </section>
-            <section id="about">
-                <p>I draw illustrations.</p>
-                <p>Drawn with Clip Studio Paint Ver. 2</p>
-            </section>
-        </div>
-    </main>
-    <footer>
-        <p>
-            &copy;{year} {site.footer}
-        </p>
-    </footer>
+	<main>
+		<Cursor />
+		<div class="bgradient"></div>
+		<img
+			class="parallax"
+			src={background.src}
+			alt="Background"
+			data-speed="3"
+		/>
+		<div class="box">
+			<section id="hero">
+				<h1 class="gradient-text">{site.heroTitle}</h1>
+				<p>{site.role}</p>
+			</section>
+		</div>
+	</main>
+	<footer>
+		<p>
+			&copy;{year} {site.footer}
+		</p>
+	</footer>
 </div>
 
 <style>
-    :root {
-        --cb: cubic-bezier(0.8, 0, 0.2, 1);
-    }
+	:root {
+		--cb: cubic-bezier(0.8, 0, 0.2, 1);
+	}
 
-    #container {
-        position: relative;
-        width: 100%;
-        height: 100dvh;
-        overflow: hidden;
-        user-select: none;
-    }
-    #container:has(#hero:hover) footer {
-        opacity: 1;
-        transform: translateY(1);
-    }
+	#container {
+		position: relative;
+		width: 100%;
+		height: 100dvh;
+		overflow: hidden;
+		user-select: none;
+	}
+	#container:has(#hero:hover) footer {
+		opacity: 1;
+		transform: translateY(1);
+	}
 
-    .bgradient {
-        position: fixed;
-        bottom: 0;
-        width: 100%;
-        height: 50%;
-        background: linear-gradient(0deg, white 25%, transparent 100%);
-        animation: fade 1s 0.6s ease-in-out both;
-        z-index: 1;
-    }
+	.bgradient {
+		position: fixed;
+		bottom: 0;
+		width: 100%;
+		height: 50%;
+		background: linear-gradient(0deg, white 25%, transparent 100%);
+		animation: fade 1s 0.6s ease-in-out both;
+		z-index: 1;
+	}
 
-    main img {
-        width: 100%;
-        height: 100dvh;
-        pointer-events: none;
-        object-fit: cover;
-        scale: 1.1;
-        transition: translate 1s cubic-bezier(0.075, 0.82, 0.165, 1);
-        animation: zoom-out 1.5s var(--cb) forwards;
-    }
+	main img {
+		width: 100%;
+		height: 100dvh;
+		pointer-events: none;
+		object-fit: cover;
+		scale: 1.1;
+		transition: translate 1s cubic-bezier(0.075, 0.82, 0.165, 1);
+		animation: zoom-out 1.5s var(--cb) forwards;
+	}
 
-    .box {
-        display: grid;
-        gap: 0.5rem;
-        position: absolute;
-        bottom: 5rem;
-        left: 7rem;
-        user-select: text;
-        z-index: 10;
-    }
+	.box {
+		display: grid;
+		gap: 0.5rem;
+		position: absolute;
+		bottom: 5rem;
+		left: 7rem;
+		user-select: text;
+		z-index: 10;
+	}
 
-    #hero h1 {
-        font-size: 60px;
-        animation: zoom-in 1.2s 0.2s var(--cb) both;
-    }
-    #hero p {
-        color: var(--bg-color);
-        animation: slide-right 1.2s 0.3s var(--cb) both;
-        text-shadow: 0 0 40px white;
-    }
+	#hero h1 {
+		font-size: 60px;
+		animation: zoom-in 1.2s 0.2s var(--cb) both;
+	}
+	#hero p {
+		color: var(--bg-color);
+		animation: slide-right 1.2s 0.3s var(--cb) both;
+		text-shadow: 0 0 40px white;
+	}
 
-    #about {
-        color: var(--bg-color);
-    }
-    #about p:nth-child(1) {
-        animation: slide-left 1s 0.4s var(--cb) both;
-    }
+	footer {
+		color: var(--bg-color);
+		position: absolute;
+		bottom: 2rem;
+		left: 50%;
+		opacity: 0;
+		transform: translateY(20);
+		transition: all 0.3s ease-in-out;
+		z-index: 10;
+	}
 
-    #about p:nth-child(2) {
-        animation: slide-right 1s 0.5s var(--cb) both;
-    }
+	@keyframes zoom-out {
+		from {
+			opacity: 0;
+			transform: scale(1.4);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+	@keyframes zoom-in {
+		from {
+			opacity: 0;
+			transform: scale(0.8);
+		}
+		to {
+			opacity: 1;
+			transform: scale(1);
+		}
+	}
+	@keyframes slide-right {
+		from {
+			opacity: 0;
+			translate: -3rem;
+		}
+		to {
+			opacity: 1;
+			translate: 0;
+		}
+	}
+	@keyframes slide-left {
+		from {
+			opacity: 0;
+			translate: 3rem;
+		}
+		to {
+			opacity: 1;
+			translate: 0;
+		}
+	}
+	@keyframes fade {
+		from {
+			opacity: 0;
+		}
+		to {
+			opacity: 1;
+		}
+	}
 
-    footer {
-        color: var(--bg-color);
-        position: absolute;
-        bottom: 2rem;
-        left: 50%;
-        opacity: 0;
-        transform: translateY(20);
-        transition: all 0.3s ease-in-out;
-        z-index: 10;
-    }
+	@media (max-width: 600px) {
+		.box {
+			left: 4.8rem;
+		}
 
-    @keyframes zoom-out {
-        from {
-            opacity: 0;
-            transform: scale(1.4);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
-    @keyframes zoom-in {
-        from {
-            opacity: 0;
-            transform: scale(0.8);
-        }
-        to {
-            opacity: 1;
-            transform: scale(1);
-        }
-    }
-    @keyframes slide-right {
-        from {
-            opacity: 0;
-            translate: -3rem;
-        }
-        to {
-            opacity: 1;
-            translate: 0;
-        }
-    }
-    @keyframes slide-left {
-        from {
-            opacity: 0;
-            translate: 3rem;
-        }
-        to {
-            opacity: 1;
-            translate: 0;
-        }
-    }
-    @keyframes fade {
-        from {
-            opacity: 0;
-        }
-        to {
-            opacity: 1;
-        }
-    }
+		#hero h1 {
+			font-size: 55px;
+		}
 
-    @media (max-width: 600px) {
-        .box {
-            left: 4.8rem;
-        }
-
-        #hero h1 {
-            font-size: 55px;
-        }
-
-        footer {
-            display: none;
-        }
-    }
+		footer {
+			display: none;
+		}
+	}
 </style>
 
 <script>
-    const layers = document.querySelectorAll<HTMLElement>(".parallax");
-    document.addEventListener("mousemove", ({ clientX, clientY }) => {
-        layers.forEach((layer) => {
-            const speed = Number(layer.dataset.speed);
-            const x = ((window.innerWidth / 2 - clientX) * speed) / 90;
-            const y = ((window.innerHeight / 2 - clientY) * speed) / 90;
-            layer.style.translate = `${x}px ${y}px`;
-        });
-    });
+	const layers = document.querySelectorAll<HTMLElement>('.parallax')
+	document.addEventListener('mousemove', ({ clientX, clientY }) => {
+		layers.forEach((layer) => {
+			const speed = Number(layer.dataset.speed)
+			const x = ((window.innerWidth / 2 - clientX) * speed) / 90
+			const y = ((window.innerHeight / 2 - clientY) * speed) / 90
+			layer.style.translate = `${x}px ${y}px`
+		})
+	})
 </script>
