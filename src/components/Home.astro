@@ -31,10 +31,6 @@ import Cursor from './Cursor.astro'
 </div>
 
 <style>
-	:root {
-		--cb: cubic-bezier(0.8, 0, 0.2, 1);
-	}
-
 	#container {
 		position: relative;
 		width: 100%;
@@ -80,12 +76,19 @@ import Cursor from './Cursor.astro'
 	#hero h1 {
 		font-size: 60px;
 		font-family: 'Oswald', sans-serif;
-		animation: zoom-in 1.2s 0.2s var(--cb) both;
+		animation: zoom-in 1.2s 0.2s cubic-bezier(0.8, 0, 0.2, 1) both;
 	}
 	#hero p {
-		color: var(--bg-color);
+		display: flex;
+		justify-content: center;
+		background-image: linear-gradient(
+			to right,
+			#1e1e1c 5%,
+			#9312ce 50%,
+			#1e1e1c 100%
+		);
+		color: var(--fg-color);
 		animation: slide-right 1.2s 0.3s var(--cb) both;
-		text-shadow: 0 0 40px var(--fg-color);
 	}
 
 	footer {
@@ -149,16 +152,13 @@ import Cursor from './Cursor.astro'
 	}
 
 	@media (max-width: 600px) {
-		.box {
-			left: 4.8rem;
-		}
-
-		#hero h1 {
-			font-size: 55px;
-		}
-
+		.bgradient,
+		#hero,
 		footer {
 			display: none;
+		}
+		.box {
+			left: 4.8rem;
 		}
 	}
 </style>
