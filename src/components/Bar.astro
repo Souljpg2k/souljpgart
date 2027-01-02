@@ -1,26 +1,26 @@
 ---
-import { year, links } from '../config'
+import { year, links, base } from '../config'
 ---
 
-<div id="bar">
-	<div class="frame"></div>
-	<div class="container">
-		<div class="top">
+<div id='bar'>
+	<div class='frame'></div>
+	<div class='container'>
+		<div class='top'>
 			<h1>S</h1>
-			<a href="">HOME</a>
-			<span class="gallery">GALLERY</span>
+			<a href={base}>HOME</a>
+			<span class='gallery'>GALLERY</span>
 		</div>
-		<div class="center">
+		<div class='center'>
 			<time>{year}</time>
 		</div>
-		<div class="bottom">
-			<div class="links">
+		<div class='bottom'>
+			<div class='links'>
 				{links.map(({ src, icon: Icon, label }) => (
 					<a
 						href={src}
 						aria-label={label}
-						target="_blank"
-						rel="noopener noreferrer"
+						target='_blank'
+						rel='noopener noreferrer'
 					>
 						<Icon width={24} height={24} />
 					</a>

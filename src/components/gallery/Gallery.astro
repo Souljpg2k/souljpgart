@@ -3,12 +3,12 @@ import { images } from './image'
 import { Image } from 'astro:assets'
 ---
 
-<div id="gallery">
-	<div class="list">
+<div id='gallery'>
+	<div class='list'>
 		{images.map(({ src, name }) => (
-			<div class="card">
+			<div class='card'>
 				<span>pic.</span>
-				<div class="pic">
+				<div class='pic'>
 					<Image src={src} alt={name} />
 				</div>
 				<p>{name}</p>

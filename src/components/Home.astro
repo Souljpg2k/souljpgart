@@ -5,20 +5,20 @@ import Gallery from './gallery/Gallery.astro'
 import Cursor from './Cursor.astro'
 ---
 
-<div id="container">
+<div id='container'>
 	<main>
 		<Cursor />
-		<div class="bgradient"></div>
+		<div class='bgradient'></div>
 		<Gallery />
 		<img
-			class="parallax"
+			class='parallax'
 			src={background.src}
-			alt="Background"
-			data-speed="3"
+			alt='Background'
+			data-speed='3'
 		/>
-		<div class="box">
-			<section id="hero">
-				<h1 class="gradient-text">{site.heroTitle}</h1>
+		<div class='box'>
+			<section id='hero'>
+				<h1 class='gradient-text'>{site.heroTitle}</h1>
 				<p>{site.role}</p>
 			</section>
 		</div>

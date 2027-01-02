@@ -1,0 +1,39 @@
+---
+import { base } from '../config'
+import { Image } from 'astro:assets'
+import Layout from '../layouts/Layout.astro'
+import img from '../assets/bocchi.jpg'
+---
+
+<Layout title='404'>
+	<div class='center'>
+		<Image src={img} alt='' width={500} />
+		<h1>404</h1>
+		<p>Page not found :(</p>
+		<a href={base}>Go Home</a>
+	</div>
+</Layout>
+
+<style>
+	.center {
+		display: grid;
+		gap: 0.5rem;
+		place-content: center;
+		justify-items: center;
+		min-height: 100dvh;
+	}
+	img {
+		width: 250px;
+		height: 250px;
+		object-fit: contain;
+		user-select: none;
+		pointer-events: none;
+	}
+	h1 {
+		font-size: 6rem;
+	}
+	a {
+		color: skyblue;
+		text-underline-offset: 4px;
+	}
+</style>
