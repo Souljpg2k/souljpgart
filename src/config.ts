@@ -25,13 +25,13 @@ export const site: Site = {
     heroTitle: 'SOULJPG',
     role: 'ILLUSTRATOR',
     footer: 'souljpgart'
-}
+} as const
 
 export const support: Support = {
     url: 'https://ko-fi.com/soul111',
     icon: kofi,
     name: 'KO-FI'
-}
+} as const
 
 export const links: SocialLink[] = [
     {
@@ -54,6 +54,6 @@ export const links: SocialLink[] = [
         icon: instagram,
         label: 'instagram'
     }
-]
+] as const
 
 export const year = new Date().getFullYear()

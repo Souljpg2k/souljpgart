@@ -1,6 +1,7 @@
 ---
 import { year, site } from '../config'
 import { background } from '../assets/index.ts'
+import Gallery from './gallery/Gallery.astro'
 import Cursor from './Cursor.astro'
 ---
 
@@ -8,6 +9,7 @@ import Cursor from './Cursor.astro'
 	<main>
 		<Cursor />
 		<div class="bgradient"></div>
+		<Gallery />
 		<img
 			class="parallax"
 			src={background.src}

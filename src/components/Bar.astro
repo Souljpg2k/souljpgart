@@ -8,9 +8,10 @@ import { year, links } from '../config'
 		<div class="top">
 			<h1>S</h1>
 			<a href="">HOME</a>
+			<span class="gallery">GALLERY</span>
 		</div>
 		<div class="center">
-			<span>{year}</span>
+			<time>{year}</time>
 		</div>
 		<div class="bottom">
 			<div class="links">
@@ -88,13 +89,15 @@ import { year, links } from '../config'
 		margin-bottom: 1rem;
 		writing-mode: initial;
 	}
-	.top a {
+	.top a,
+	span {
 		padding: 0.2rem;
 		padding-bottom: 0.5rem;
 		padding-top: 0.5rem;
 		transition: 0.3s ease-in-out;
 	}
-	.top a:hover {
+	.top a:hover,
+	span:hover {
 		background-color: var(--hover-color);
 		border-radius: 18px;
 		box-shadow: 0 0 5px rgb(0 0 0 / 0.2);
@@ -119,3 +122,9 @@ import { year, links } from '../config'
 		box-shadow: 0 0 5px var(--bg-color);
 	}
 </style>
+
+<script>
+	document.querySelector('.gallery')?.addEventListener('click', () => {
+		document.querySelector('#gallery')?.classList.toggle('open')
+	})
+</script>
